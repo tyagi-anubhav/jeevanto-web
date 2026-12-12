@@ -1,14 +1,52 @@
 ---
 // Not found, in the site's own style.
+// ★ Row 2152 (decision 543 R1): GitHub Pages serves this page for every unknown address, with the address kept. A
+//   person's invitation link, https://jeevanto.com/l/i/<CODE>, has no page of its own, so this one recognises it in the
+//   browser and shows the invitation instead (public/js/invite-link.js). Until jeevanto.com serves the universal-link
+//   files (ledger row 143), EVERY tap of that link lands here — on a phone with the app too — so the words tell the
+//   person what to do. Decision 560 (12 Dec 12:24): the words are the founder's, approved.
 import Shell from '../layouts/Shell.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import More from '../components/More.astro';
+import { config, productName } from '../lib/config.mjs';
+import { S } from '../components/ui.mjs';
+const badge = (href, src, alt) => href
+  ? `<a href="${href}" target="_blank" rel="noopener" style="display:flex; padding:10px 0;"><img src="${src}" alt="${alt}" style="height:40px; width:auto; display:block;" /></a>`
+  : '';
+// Store buttons appear once the app is in the stores (decision 560): an empty URL draws nothing.
+const appBadge = badge(config.appStoreUrl, '/store-badges/download-on-the-app-store-black-en.svg', 'Download on the App Store');
+const playBadge = badge(config.playStoreUrl, '/store-badges/get-it-on-google-play-en.svg', 'Get it on Google Play');
 ---
-<Shell title="Page not found" path="/404" description="There’s nothing at this address.">
-  <div style="box-sizing:border-box; max-width:600px; margin:0 auto; padding:var(--top) var(--gut) var(--sec); display:flex; flex-direction:column; gap:22px;">
+<Shell title="Page not found" path="/404" doors description="There’s nothing at this address.">
+  <div data-not-found style="box-sizing:border-box; max-width:600px; margin:0 auto; padding:var(--top) var(--gut) var(--sec); display:flex; flex-direction:column; gap:22px;">
     <Eyebrow>PAGE NOT FOUND</Eyebrow>
     <h1 style="font-family:'Newsreader',serif; font-weight:400; font-size:var(--h2); line-height:var(--h2lh); color:var(--ink); text-wrap:balance;">There’s nothing at this address.</h1>
     <p style="font-family:'Newsreader',serif; font-size:var(--lede); line-height:var(--ledelh); color:var(--quiet); text-wrap:pretty;">It may have been typed wrongly, or the page isn’t open yet.</p>
     <More href="/" style="align-self:flex-start;">Go to the front door</More>
   </div>
+  <!-- ★ decision 560 (the founder, 12 Dec): no code on the page; the line and the one store button follow the phone;
+       both buttons and no line on a computer; the inviter's first name, «Someone» when there is none. Words approved. -->
+  <div data-invite-link hidden data-screen-label={`14b Invited to ${productName}, by link`} style={S.page}>
+    <div style={S.eyebrow}>INVITED TO JEEVANTO</div>
+    <h1 style={S.h1}><span data-inviter>Someone</span> has invited you to {productName}.</h1>
+    <p style={S.lede} data-line-ios hidden>Get the app, then tap the link again.</p>
+    <p style={S.lede} data-line-android hidden>Get the app. Your invitation comes with it.</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <span data-store-ios hidden set:html={appBadge}></span>
+      <span data-store-android hidden set:html={playBadge}></span>
+    </div>
+  </div>
+  <!-- ★ decision 561 (the founder, 12 Dec): a founder's code link, /l/c/<CODE>, works like the invitation page — no code
+       on the page; the line and the one store button follow the phone; both buttons and no line on a computer. Words approved. -->
+  <div data-code-link hidden data-screen-label={`14c A code for ${productName}, by link`} style={S.page}>
+    <div style={S.eyebrow}>A CODE FOR JEEVANTO</div>
+    <h1 style={S.h1}>You have a code for {productName}.</h1>
+    <p style={S.lede} data-line-ios hidden>Get the app, then tap the link again.</p>
+    <p style={S.lede} data-line-android hidden>Get the app. Your code comes with it.</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <span data-store-ios hidden set:html={appBadge}></span>
+      <span data-store-android hidden set:html={playBadge}></span>
+    </div>
+  </div>
+  <script is:inline slot="scripts" src="/js/invite-link.js" defer></script>
 </Shell>
