@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jeevanto.app",
+      "sha256_cert_fingerprints": ["2E:5F:F2:4A:67:8E:B4:78:EA:46:DD:E8:AC:9D:3D:D6:8E:CC:6C:7E:93:90:E3:77:9C:01:EF:16:C8:34:28:2D"]
+    }
+  }
+]
