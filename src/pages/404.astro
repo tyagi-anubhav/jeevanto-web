@@ -4,18 +4,18 @@
 //   person's invitation link, https://jeevanto.com/l/i/<CODE>, has no page of its own, so this one recognises it in the
 //   browser and shows the invitation instead (public/js/invite-link.js). Until jeevanto.com serves the universal-link
 //   files (ledger row 143), EVERY tap of that link lands here — on a phone with the app too — so the words tell the
-//   person what to do. The invitation's words are HELD for the founder (FIX-SIGNIN-RECOVERY 12 Dec 05:38 to Cowork).
+//   person what to do. Decision 560 (12 Dec 12:24): the words are the founder's, approved.
 import Shell from '../layouts/Shell.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import More from '../components/More.astro';
 import { config, productName } from '../lib/config.mjs';
 import { S } from '../components/ui.mjs';
-const badges = (
-  [[config.appStoreUrl, '/store-badges/download-on-the-app-store-black-en.svg', 'Download on the App Store'],
-   [config.playStoreUrl, '/store-badges/get-it-on-google-play-en.svg', 'Get it on Google Play']]
-    .filter(([href]) => href)
-    .map(([href, src, alt]) => `<a href="${href}" target="_blank" rel="noopener" style="display:flex; padding:10px 0;"><img src="${src}" alt="${alt}" style="height:40px; width:auto; display:block;" /></a>`)
-    .join(''));
+const badge = (href, src, alt) => href
+  ? `<a href="${href}" target="_blank" rel="noopener" style="display:flex; padding:10px 0;"><img src="${src}" alt="${alt}" style="height:40px; width:auto; display:block;" /></a>`
+  : '';
+// Store buttons appear once the app is in the stores (decision 560): an empty URL draws nothing.
+const appBadge = badge(config.appStoreUrl, '/store-badges/download-on-the-app-store-black-en.svg', 'Download on the App Store');
+const playBadge = badge(config.playStoreUrl, '/store-badges/get-it-on-google-play-en.svg', 'Get it on Google Play');
 ---
 <Shell title="Page not found" path="/404" description="There’s nothing at this address.">
   <div data-not-found style="box-sizing:border-box; max-width:600px; margin:0 auto; padding:var(--top) var(--gut) var(--sec); display:flex; flex-direction:column; gap:22px;">
@@ -24,13 +24,17 @@ const badges = (
     <p style="font-family:'Newsreader',serif; font-size:var(--lede); line-height:var(--ledelh); color:var(--quiet); text-wrap:pretty;">It may have been typed wrongly, or the page isn’t open yet.</p>
     <More href="/" style="align-self:flex-start;">Go to the front door</More>
   </div>
+  <!-- ★ decision 560 (the founder, 12 Dec): no code on the page; the line and the one store button follow the phone;
+       both buttons and no line on a computer; the inviter's first name, «Someone» when there is none. Words approved. -->
   <div data-invite-link hidden data-screen-label={`14b Invited to ${productName}, by link`} style={S.page}>
     <div style={S.eyebrow}>INVITED TO JEEVANTO</div>
-    <h1 style={S.h1}>Someone has invited you to {productName}.</h1>
-    <p style={S.lede}>Get the app, then tap this link again on your phone. That’s how they’re thanked when you join.</p>
-    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;" set:html={badges}></div>
-    <button type="button" data-copy-link style="align-self:flex-start; height:44px; border-radius:15px; border:1px solid var(--line); padding:0 18px; background:transparent; color:var(--ink); font-size:15px;">Copy the link</button>
-    <p data-copied hidden role="status" style={S.small}>Copied.</p>
+    <h1 style={S.h1}><span data-inviter>Someone</span> has invited you to {productName}.</h1>
+    <p style={S.lede} data-line-ios hidden>Get the app, then tap the link again.</p>
+    <p style={S.lede} data-line-android hidden>Get the app. Your invitation comes with it.</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <span data-store-ios hidden set:html={appBadge}></span>
+      <span data-store-android hidden set:html={playBadge}></span>
+    </div>
   </div>
   <script is:inline slot="scripts" src="/js/invite-link.js" defer></script>
 </Shell>
