@@ -18,6 +18,12 @@
   show('[data-store-ios]', ios || !android);
   show('[data-store-android]', android || !ios);
   inv.setAttribute('data-phone', ios ? 'ios' : android ? 'android' : 'computer');
+  // Row 2181 (decision 560): the Play button carries the code as Play's install referrer, so on Android the app opens
+  // with the invitation filled in after install. Only the code travels, nothing about the visitor.
+  var play = inv.querySelector('[data-store-android] a');
+  if (play && /^https:\/\/play\.google\.com\//.test(play.href)) {
+    play.href += (play.href.indexOf('?') < 0 ? '?' : '&') + 'referrer=' + encodeURIComponent('jv_i=' + m[1].toUpperCase());
+  }
   // The inviter's first name (decision 560), from the same rate-limited door /invited uses; «Someone» stays for an
   // unknown code, a refusal or no answer — the page never shows an error for a name.
   var who = inv.querySelector('[data-inviter]');
