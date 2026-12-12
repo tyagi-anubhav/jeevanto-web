@@ -36,5 +36,17 @@ const playBadge = badge(config.playStoreUrl, '/store-badges/get-it-on-google-pla
       <span data-store-android hidden set:html={playBadge}></span>
     </div>
   </div>
+  <!-- ★ decision 561 (the founder, 12 Dec): a founder's code link, /l/c/<CODE>, works like the invitation page — no code
+       on the page; the line and the one store button follow the phone; both buttons and no line on a computer. Words approved. -->
+  <div data-code-link hidden data-screen-label={`14c A code for ${productName}, by link`} style={S.page}>
+    <div style={S.eyebrow}>A CODE FOR JEEVANTO</div>
+    <h1 style={S.h1}>You have a code for {productName}.</h1>
+    <p style={S.lede} data-line-ios hidden>Get the app, then tap the link again.</p>
+    <p style={S.lede} data-line-android hidden>Get the app. Your code comes with it.</p>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <span data-store-ios hidden set:html={appBadge}></span>
+      <span data-store-android hidden set:html={playBadge}></span>
+    </div>
+  </div>
   <script is:inline slot="scripts" src="/js/invite-link.js" defer></script>
 </Shell>
