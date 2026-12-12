@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ARQJCNW264.com.jeevanto.app"],
+        "components": [
+          { "/": "/l/*", "comment": "A letter's own link — the ledger line in every letter's foot." }
+        ]
+      }
+    ]
+  }
+}
