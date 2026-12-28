@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import RowList from '../components/RowList.astro';
 import { config, full, productName } from '../lib/config.mjs';
 
-const opsMonths = config.freeMonths, graceDays = Number(config.familyGraceDays) || 7;
+const opsMonths = config.freeMonths, graceDays = Number(config.familyGraceDays) || 7, codeDays = Number(config.inviteDays) || 3;
 const I = (k, t) => ({ k, t });
 const circleData = [
   { id: 'family', label: 'FAMILY', heading: `One plan, a ${productName} each.`, line: 'Bring two or more people onto one Family plan, and add or remove people as life changes.', items: [
@@ -50,7 +50,7 @@ const circleData = [
   { id: 'join', label: 'JOINING', heading: 'An invitation, a code, and your yes.', line: 'No link to tap, just a code that works once.', items: [
     I('From your phone', `You send the invitation yourself, by WhatsApp, text or email. ${productName} writes the words.`),
     I('No links', `There’s no link to tap. They get ${productName} from the App Store or Google Play and enter the six-character code.`),
-    I('Once, 14 days', 'The code works once, for 14 days. You see when it’s used, and you confirm it’s really them before anything is linked.'),
+    I(`Once, ${codeDays} days`, `The code works once, for ${codeDays} days. You see when it’s used, and you confirm it’s really them before anything is linked.`),
     I('Chosen relation', 'You pick how they’re related to you, such as Papa, sister or son, from a list.'),
     I('Adults only', 'Everyone in a Circle is an adult, 18 or over.'),
     I('Free months', `Someone new to ${productName} gets ${opsMonths} free months of Plus, once, starting the day they first open the app with your code. Joining, again or in a Family, never restarts or extends the offer.`) ] },

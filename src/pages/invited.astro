@@ -10,7 +10,7 @@ import { S } from '../components/ui.mjs';
   <div data-screen-label={`14 Invited to ${productName}`} data-invite style={S.page}>
     <div style={S.eyebrow}>INVITED TO JEEVANTO</div>
     <h1 style={S.h1} aria-live="polite"><span data-inviter>Someone</span> has invited you to {productName}.</h1>
-    <p style={S.lede}>Get the app, open it, and enter the code from their message. The code works once, for {Number(config.inviteDays) || 14} days.</p>
+    <p style={S.lede}>Get the app, open it, and enter the code from their message. The code works once, for {Number(config.inviteDays) || 3} days.</p>
     <form novalidate style="display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--line); padding-top:18px; margin-top:8px;">
       <label for="inv-code" style={S.small}>Not sure who it’s from? Type the code, and we’ll show their first name.</label>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
