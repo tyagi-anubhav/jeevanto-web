@@ -31,7 +31,7 @@
   "taxMode": "in=included, us=without, uk=included, eu=included, ae=included, sg=included, au=included",
   "russiaPlans": "Express only",
   "plansWithPaidAbilities": "Plus and Family",
-  "capabilitiesFamily": "Notes, Reminders, Prepare, Find, Book, Order, Do this, Send, Lookout and Errands",
+  "capabilitiesFamily": "Notes, Reminders, Prepare, Find, Book, Order, Apply, Send, Lookout and Errands",
   "allowFamBriefs": "",
   "allowFamPictures": "",
   "allowFamJobs": "",

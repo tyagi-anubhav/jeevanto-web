@@ -16,14 +16,15 @@ const LINES = {
   'Find': 'Ask for anything you’ve kept, and get it back with where it came from.',
   'Book': 'Books the flight, the train or the table — and waits for your yes.',
   'Order': 'Fills the cart at the shop you use — and remembers what you’re owed.',
-  'Do this': 'Fills in the form for you, and stops for your yes before anything is sent.',
+  'Apply': 'Fills in the form for you, and stops for your yes before anything is sent.',
   'Send': 'Say it the way you feel it. It sends it the way you mean it.',
   'Lookout': 'Keeps an eye on what you’re waiting for, and tells you when it changes.',
   'Errands': 'Hand it a whole errand. It works through it step by step, with your yes at each one.' };
-const slug = n => n.toLowerCase().replace(/\s+/g, '');
+// the film's files keep the name they were recorded under
+const slug = n => n === 'Apply' ? 'dothis' : n.toLowerCase().replace(/\s+/g, '');
 const carousels = [
   { k: 'remember', title: 'It remembers, so you don’t have to', cards: ['Notes', 'Reminders', 'Prepare', 'Find'] },
-  { k: 'done', title: 'It gets things done, with your yes', cards: ['Book', 'Order', 'Do this', 'Send'] },
+  { k: 'done', title: 'It gets things done, with your yes', cards: ['Book', 'Order', 'Apply', 'Send'] },
   { k: 'watch', title: 'It keeps watch, and sees things through', cards: ['Lookout', 'Errands'] },
 ];
 const chip = 'font-size:14px; line-height:20px; color:var(--ink); background:var(--raised); border:1px solid var(--line); border-radius:999px; padding:6px 12px;';

@@ -82,7 +82,7 @@ The full terms follow. If anything below seems to say something different from t
 
 ## 5. What {{product_name}} does
 
-5.1 {{product_name}} helps you with ten things: Notes, Reminders, Prepare, Find, Lookout, Do this, Book, Order, Send and Errands. Which of them you get depends on your plan. The Plans page on jeevanto.com and the Plans screen in the app say exactly what each plan includes.
+5.1 {{product_name}} helps you with ten things: Notes, Reminders, Prepare, Find, Lookout, Apply, Book, Order, Send and Errands. Which of them you get depends on your plan. The Plans page on jeevanto.com and the Plans screen in the app say exactly what each plan includes.
 
 5.2 To help you, {{product_name}} reads only:
 - the accounts you choose to connect (for example your mail, calendar and contacts);
